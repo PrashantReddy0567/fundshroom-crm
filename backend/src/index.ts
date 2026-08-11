@@ -38,7 +38,17 @@ app.get('/health', async (req: Request, res: Response) => {
     await query('SELECT 1');
     res.status(200).json({ status: 'OK', database: 'CONNECTED', timestamp: new Date() });
   } catch (err: any) {
-    res.status(500).json({ status: 'ERROR', database: 'FAILED', error: err.message, timestamp: new Date() });
+    const dbUrl = process.env.DATABASE_URL || '';
+    const maskedUrl = dbUrl.length > 20 
+      ? `${dbUrl.substring(0, 15)}...${dbUrl.substring(dbUrl.length - 10)}` 
+      : `URL_VALUE: ${dbUrl}`;
+    res.status(500).json({ 
+      status: 'ERROR', 
+      database: 'FAILED', 
+      error: err.message, 
+      database_url_preview: maskedUrl,
+      timestamp: new Date() 
+    });
   }
 });
 

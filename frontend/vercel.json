@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://your-backend-api.onrender.com/api/:path*"
+      "destination": "https://fundshroom-backend.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",

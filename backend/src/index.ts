@@ -7,6 +7,7 @@ import customersRouter from './routes/customers';
 import productsRouter from './routes/products';
 import inventoryRouter from './routes/inventory';
 import challansRouter from './routes/challans';
+import { query } from './db';
 
 // Load environment variables
 dotenv.config();
@@ -32,8 +33,13 @@ app.use('/api/inventory', inventoryRouter);
 app.use('/api/challans', challansRouter);
 
 // Base route for health check
-app.get('/health', (req: Request, res: Response) => {
-  res.status(200).json({ status: 'OK', timestamp: new Date() });
+app.get('/health', async (req: Request, res: Response) => {
+  try {
+    await query('SELECT 1');
+    res.status(200).json({ status: 'OK', database: 'CONNECTED', timestamp: new Date() });
+  } catch (err: any) {
+    res.status(500).json({ status: 'ERROR', database: 'FAILED', error: err.message, timestamp: new Date() });
+  }
 });
 
 // Global 404 handler

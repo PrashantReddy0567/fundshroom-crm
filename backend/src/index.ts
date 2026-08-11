@@ -47,6 +47,7 @@ app.get('/health', async (req: Request, res: Response) => {
       database: 'FAILED', 
       error: err.message, 
       database_url_preview: maskedUrl,
+      pghost_value: process.env.PGHOST || 'NOT_SET',
       timestamp: new Date() 
     });
   }

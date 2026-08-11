@@ -1,0 +1,702 @@
+{
+  "info": {
+    "_postman_id": "8c59325a-4b08-4d57-bfa8-21d723793740",
+    "name": "Fundsroom ERP API",
+    "description": "API collection for Mini ERP + CRM Operations Portal covering Auth, Customers, Products, Stock Movements, and Challans.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"Admin@123\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Authenticates email and password, returns JWT token."
+          }
+        },
+        {
+          "name": "Get Profile (Me)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/auth/me",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Retrieves authenticated user profile using token."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get Customers",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/customers?page=1&limit=10&search=ABC&status=Active&type=Wholesale",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "search",
+                  "value": "ABC"
+                },
+                {
+                  "key": "status",
+                  "value": "Active"
+                },
+                {
+                  "key": "type",
+                  "value": "Wholesale"
+                }
+              ]
+            },
+            "description": "Fetch paginated, filtered, and searched list of customers."
+          }
+        },
+        {
+          "name": "Get Customer details",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/customers/1",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "customers",
+                "1"
+              ]
+            },
+            "description": "Retrieves full details of a customer by ID."
+          }
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Apex Industries\",\n  \"mobile\": \"9876543210\",\n  \"email\": \"apex@industries.com\",\n  \"business_name\": \"Apex Industries Pvt Ltd\",\n  \"gst_number\": \"27AAAAA1111A1Z1\",\n  \"customer_type\": \"Wholesale\",\n  \"address\": \"Industrial Estate, Mumbai, MH - 400010\",\n  \"status\": \"Active\",\n  \"follow_up_date\": \"2026-08-20\",\n  \"notes\": \"Initial discussion: interested in building materials.\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/customers",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "customers"
+              ]
+            },
+            "description": "Creates a new customer. Requires Admin or Sales role."
+          }
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Apex Industries Limited\",\n  \"mobile\": \"9876543210\",\n  \"email\": \"apex@industries.com\",\n  \"business_name\": \"Apex Industries Limited\",\n  \"gst_number\": \"27AAAAA1111A1Z1\",\n  \"customer_type\": \"Wholesale\",\n  \"address\": \"Industrial Estate Phase 2, Mumbai, MH - 400010\",\n  \"status\": \"Active\",\n  \"follow_up_date\": \"2026-08-22\",\n  \"notes\": \"Updated address for billing.\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/customers/1",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "customers",
+                "1"
+              ]
+            },
+            "description": "Updates customer info. Requires Admin or Sales role."
+          }
+        },
+        {
+          "name": "Add Follow-up Note",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Called customer. Agreed to send sample products next week.\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/customers/1/notes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "customers",
+                "1",
+                "notes"
+              ]
+            },
+            "description": "Appends a follow-up conversation note with timestamp and user identifier."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get Products",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/products?page=1&limit=10&search=Cement&category=Construction",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "search",
+                  "value": "Cement"
+                },
+                {
+                  "key": "category",
+                  "value": "Construction"
+                }
+              ]
+            },
+            "description": "Retrieves paginated, filtered, and searched list of products."
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Gravel Bag 50kg\",\n  \"sku\": \"GR005\",\n  \"category\": \"Construction\",\n  \"unit_price\": 180,\n  \"current_stock\": 100,\n  \"min_stock_alert\": 20,\n  \"warehouse_location\": \"Warehouse A, Row 2\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/products",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "products"
+              ]
+            },
+            "description": "Creates a new product SKU. Requires Admin or Warehouse role."
+          }
+        },
+        {
+          "name": "Update Product Details",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Gravel Bag Extra 50kg\",\n  \"sku\": \"GR005\",\n  \"category\": \"Construction\",\n  \"unit_price\": 195,\n  \"min_stock_alert\": 25,\n  \"warehouse_location\": \"Warehouse A, Row 3\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/products/1",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            },
+            "description": "Updates non-stock information of a product. Strict policy prevents updating stock level here directly (must use stock movements API)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "Get Stock Movements",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/inventory/movements?page=1&limit=10&productId=1",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "inventory",
+                "movements"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "productId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Retrieves paginated logs of inventory movements."
+          }
+        },
+        {
+          "name": "Log Manual Stock Movement",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": 1,\n  \"quantity\": 50,\n  \"movement_type\": \"IN\",\n  \"reason\": \"Purchase replenishment invoice #1089\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/inventory/movements",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "inventory",
+                "movements"
+              ]
+            },
+            "description": "Logs manual stock adjustments (IN/OUT). OUT adjustments will fail if stock is insufficient."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Challans",
+      "item": [
+        {
+          "name": "Get Challans",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/challans?page=1&limit=10",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "challans"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Retrieves paginated list of sales challans."
+          }
+        },
+        {
+          "name": "Get Challan details",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/challans/1",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "challans",
+                "1"
+              ]
+            },
+            "description": "Retrieves complete challan details with line item snapshots."
+          }
+        },
+        {
+          "name": "Create Challan (Draft)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"status\": \"Draft\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 20\n    },\n    {\n      \"product_id\": 2,\n      \"quantity\": 5\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/challans",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "challans"
+              ]
+            },
+            "description": "Creates a challan in Draft status. Does not reduce stock levels."
+          }
+        },
+        {
+          "name": "Create Challan (Confirmed)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"status\": \"Confirmed\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 30\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/challans",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "challans"
+              ]
+            },
+            "description": "Creates and immediately confirms a challan. Deducts stock and logs movement. Fails if stock insufficient."
+          }
+        },
+        {
+          "name": "Confirm Draft Challan",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/challans/1/confirm",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "challans",
+                "1",
+                "confirm"
+              ]
+            },
+            "description": "Confirms a draft challan. Restricts stock levels. Requires Admin or Sales role."
+          }
+        },
+        {
+          "name": "Cancel Confirmed Challan",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{JWT_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/challans/1/cancel",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "challans",
+                "1",
+                "cancel"
+              ]
+            },
+            "description": "Cancels a confirmed challan. Restores product inventory and logs IN movements. Requires Admin or Accounts role."
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "JWT_TOKEN",
+      "value": "paste_jwt_token_here",
+      "type": "string"
+    }
+  ]
+}

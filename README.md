@@ -2,6 +2,11 @@
 
 A complete, role-based, production-ready Mini ERP + CRM operations portal designed for wholesale and distribution companies. This system manages customers, products, live inventory levels, stock logs, and sales challans, ensuring strict control over inventory transactions and user role privileges.
 
+### 🌐 Live Deployment Links
+*   **Live Web App (Frontend)**: [https://fundshroom-crm.vercel.app](https://fundshroom-crm.vercel.app)
+*   **Live API Server (Backend)**: [https://fundshroom-backend.onrender.com](https://fundshroom-backend.onrender.com)
+*   **API Health Status**: [https://fundshroom-backend.onrender.com/health](https://fundshroom-backend.onrender.com/health)
+
 ---
 
 ## 🏗️ Architecture & Technology Stack

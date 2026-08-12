@@ -1,6 +1,11 @@
 # PROJECT DOCUMENTATION: FUNDSHROOM CRM
 **Full-Stack Mini ERP & CRM Operations Portal**
 
+### 🌐 Live Deployment Links
+*   **Live Web App (Frontend)**: [https://fundshroom-crm.vercel.app](https://fundshroom-crm.vercel.app)
+*   **Live API Server (Backend)**: [https://fundshroom-backend.onrender.com](https://fundshroom-backend.onrender.com)
+*   **API Health Status**: [https://fundshroom-backend.onrender.com/health](https://fundshroom-backend.onrender.com/health)
+
 ---
 
 ## 1. Executive Summary & Project Overview
